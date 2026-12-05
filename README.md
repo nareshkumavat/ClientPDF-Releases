@@ -10,18 +10,18 @@ This repository holds **release binaries only**. It contains no source code.
 
 **[Latest release →](https://github.com/nareshkumavat/ClientPDF-Releases/releases/latest)**
 
-Each release contains:
+The latest release always holds the current version, so there is no need to
+pick a version yourself:
 
-| File | What it is |
-| --- | --- |
-| `ClientPDF-1.0.0-windows-x64-setup.exe` | Windows 10/11 installer (per-user, no admin rights) |
-| `ClientPDF-1.0.0-android-arm64-v8a.apk` | Android APK for modern 64-bit phones |
-| `ClientPDF-1.0.0-android-armeabi-v7a.apk` | Android APK for older 32-bit phones |
-| `SHA256SUMS.txt` | SHA-256 checksums for the files above |
+- **Windows** — one `setup.exe` installer for Windows 10/11 (per-user, no
+  admin rights).
+- **Android** — the `arm64-v8a` APK for modern 64-bit phones, and the
+  `armeabi-v7a` APK for older 32-bit devices.
+- **`SHA256SUMS.txt`** — SHA-256 checksums for the files above.
 
 ## Install on Windows
 
-1. Download `ClientPDF-<version>-windows-x64-setup.exe`.
+1. Download the Windows `setup.exe` from the latest release.
 2. Run it. It installs for your user account only, so there is **no UAC / admin
    prompt**, and it lands in `%LOCALAPPDATA%\Programs\ClientPDF`.
 3. If Windows SmartScreen appears ("Windows protected your PC"), click
@@ -51,10 +51,10 @@ Uninstall any time from **Settings → Apps → Installed apps → ClientPDF**.
 ## Verify your download
 
 ```powershell
-Get-FileHash .\ClientPDF-1.0.0-windows-x64-setup.exe -Algorithm SHA256
+Get-ChildItem *-setup.exe | Get-FileHash -Algorithm SHA256
 ```
 
-Compare it with the matching line in `SHA256SUMS.txt`.
+Compare the hash with the matching line in `SHA256SUMS.txt`.
 
 ## Privacy
 
@@ -63,7 +63,7 @@ Compare it with the matching line in `SHA256SUMS.txt`.
 - The only optional network feature is the AI assistant, which is
   bring-your-own-key: your excerpt and question go straight from your device to
   the provider you configure. ClientPDF is not involved.
-- Policy: https://clientpdf.app/privacy · https://clientpdf.app/terms
+- Policy: https://clientpdf.tech/privacy · https://clientpdf.tech/terms
 
 ## Requirements
 
